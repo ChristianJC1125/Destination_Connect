@@ -57,10 +57,6 @@
     </nav>
 </header>
 
-
-<!-- =========================================================
-     HERO
-========================================================== -->
 <section class="hero" id="inicio">
     <div class="hero-content reveal">
         <div class="hero-tag">Tu próxima aventura comienza aquí</div>
@@ -148,7 +144,7 @@
                         </p>
                     </div>
 
-                    <form id="travelForm">
+                    <form id="travelForm" novalidate>
                         <div class="form-grid">
 
                             <div class="form-group full">
@@ -181,6 +177,17 @@
                                     <option value="Viudo/a">Viudo/a</option>
                                     <option value="Prefiero no decirlo">Prefiero no decirlo</option>
                                 </select>
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="email">Correo electrónico <span>*</span></label>
+                                <input type="email" id="email" name="email"
+                                       class="form-control"
+                                       placeholder="Ej. correo@dominio.com"
+                                       autocomplete="email" required>
+                                <small style="display:block; margin-top:6px; font-size:11px; color:var(--muted);">
+                                    Si proporcionas datos sensibles, te enviaremos un correo de confirmación a esta dirección.
+                                </small>
                             </div>
 
                             <div class="form-group full">
@@ -278,7 +285,7 @@
                                           rows="2"
                                           placeholder="Ej. alergias, dieta especial, condición médica..."></textarea>
                                 <small style="display:block; margin-top:6px; font-size:11px; color:var(--muted);">
-                                    Si proporcionas estos datos, marca la casilla de consentimiento expreso.
+                                    Si proporcionas estos datos, marca la casilla de consentimiento expreso. Te enviaremos un correo de confirmación para validar tu consentimiento (Art. 8 LFPDPPP).
                                 </small>
                             </div>
 
@@ -293,6 +300,7 @@
                                         trate mis datos de salud o alimentación para gestionar la atención
                                         especial que solicito, conforme a la sección IV del
                                         <a href="#aviso-integral" class="legal-link">Aviso de Privacidad Integral</a>.
+                                        Entiendo que deberé confirmar este consentimiento mediante el enlace que recibiré en mi correo electrónico.
                                     </span>
                                 </label>
                             </div>
@@ -301,7 +309,7 @@
                             <div class="form-group full">
                                 <div class="privacy-consent-block">
                                     <p class="privacy-legend">
-                                        <strong>DONDAMNIC, S. de R.L. de C.V.</strong> (destivatravel.vercel.app)
+                                        <strong>DONDAMNIC, S. de R.L. de C.V.</strong> (https://destivatravel.vercel.app/)
                                         tratará sus datos para atender su solicitud y prestarle los servicios que
                                         contrate. Consulte nuestro
                                         <a href="#aviso-simplificado" class="legal-link">Aviso de Privacidad Simplificado</a>
@@ -312,6 +320,19 @@
                                         <input type="checkbox" id="noPromociones" name="noPromociones">
                                         <span>No deseo recibir promociones, encuestas ni recomendaciones personalizadas.</span>
                                     </label>
+
+                                    <!-- ===== TRANSFERENCIA A SOCIOS COMERCIALES ===== -->
+                                    <div class="transfer-consent" style="margin-top:14px; padding-top:14px; border-top:1px solid rgba(0,0,0,.08);">
+                                        <p style="font-size:12px; line-height:1.5; color:var(--muted); margin-bottom:10px;">
+                                            Con su autorización, compartiremos sus datos de identificación y contacto
+                                            con socios comerciales para ofrecerle promociones y beneficios conjuntos.
+                                        </p>
+                                        <label style="display:flex; align-items:center; gap:10px; font-size:12px; color:var(--muted); font-weight:400; text-transform:none; letter-spacing:0; cursor:pointer;">
+                                            <input type="checkbox" id="transferenciaSocios" name="transferenciaSocios"
+                                                   style="width:18px; height:18px; accent-color:var(--aqua);">
+                                            <span><strong>Acepto</strong> la transferencia de mis datos a socios comerciales.</span>
+                                        </label>
+                                    </div>
                                 </div>
                             </div>
 
@@ -366,6 +387,10 @@
                             <span id="summaryDisponibilidad">—</span>
                         </div>
                     </div>
+                    <p style="font-size:12px; color:var(--muted); margin-top:15px;" id="sensitivePendingMsg" style="display:none;">
+                        <i class="fa-solid fa-envelope"></i>
+                        Si proporcionaste datos sensibles, revisa tu correo para confirmar tu consentimiento.
+                    </p>
                     <button class="btn btn-gold" onclick="reiniciarFormulario()">
                         Registrar otra persona
                         <i class="fa-solid fa-rotate-right"></i>
@@ -1608,10 +1633,6 @@
     </div>
 </section>
 
-
-<!-- =========================================================
-     FOOTER
-========================================================== -->
 <footer>
     <div class="footer-grid">
         <div class="footer-brand">
@@ -1673,10 +1694,6 @@
     </div>
 </footer>
 
-
-<!-- =========================================================
-     MODALES EXISTENTES
-========================================================== -->
 <div class="modal-overlay" id="destinoModal">
     <div class="modal-content">
         <button class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></button>
@@ -1718,13 +1735,11 @@
         </div>
         <div class="modal-info" style="text-align: center; padding: 20px;">
             <h3 id="mediaTitle" style="margin-bottom: 10px;">Título</h3>
-            <a href="#registro" class="btn btn-gold" onclick="cerrarMediaYRedirigir('Desde Modal Promociones'); return false;">Quiero cotizar</a>        </div>
+            <a href="#registro" class="btn btn-gold" onclick="cerrarMediaYRedirigir('Desde Modal Promociones'); return false;">Quiero cotizar</a>
+        </div>
     </div>
 </div>
 
-<!-- =========================================================
-     BANNER DE COOKIES (LFPDPPP)
-========================================================== -->
 <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
     <div class="cookie-banner-inner">
         <p>
@@ -1762,10 +1777,10 @@
         <button class="modal-close" onclick="cerrarAviso('simplificado')"><i class="fa-solid fa-xmark"></i></button>
         <div style="padding:30px;">
             <h2 style="color:var(--deep);">Aviso de Privacidad Simplificado</h2>
-            <p><strong>DONDAMNIC, S. de R.L. de C.V.</strong>, con domicilio en [DOMICILIO FISCAL], es responsable del tratamiento de sus datos personales.</p>
+            <p><strong>DONDAMNIC, S. de R.L. de C.V.</strong>, con domicilio en Avenida Paseo de la Reforma número 87, interior 204, Colonia Tabacalera, Alcaldía Cuauhtémoc, C.P. 06030, Ciudad de México, es responsable del tratamiento de sus datos personales.</p>
             <p><strong>Finalidades primarias:</strong> atender su solicitud, prestarle los servicios contratados, gestión de reservas y atención al cliente.</p>
             <p><strong>Finalidades secundarias:</strong> promociones, encuestas y recomendaciones personalizadas (puede negarse marcando la casilla correspondiente en nuestros formularios).</p>
-            <p><strong>Derechos ARCO:</strong> puede ejercerlos enviando solicitud a [info@destivatravel.com].</p>
+            <p><strong>Derechos ARCO:</strong> puede ejercerlos enviando solicitud a arco@destivatravel.com.mx.</p>
             <p>Consulte el <a href="#aviso-integral" class="legal-link" onclick="cerrarAviso('simplificado'); abrirAviso('integral'); return false;">Aviso de Privacidad Integral</a> para mayor información.</p>
             <p style="font-size:12px; color:var(--muted); margin-top:20px;">Última actualización: Noviembre 2026 · Versión 1.0</p>
         </div>
@@ -1781,10 +1796,10 @@
             <p style="font-size:12px; color:var(--muted);">Versión 1.0 · Última actualización: Noviembre 2026</p>
 
             <h3>I. Identidad y domicilio del responsable</h3>
-            <p>DONDAMNIC, S. de R.L. de C.V., con domicilio en [DOMICILIO FISCAL], es responsable del tratamiento de sus datos personales.</p>
+            <p>DONDAMNIC, S. de R.L. de C.V., con domicilio en Avenida Paseo de la Reforma número 87, interior 204, Colonia Tabacalera, Alcaldía Cuauhtémoc, C.P. 06030, Ciudad de México, es responsable del tratamiento de sus datos personales.</p>
 
             <h3>II. Datos personales que recabamos</h3>
-            <p>Nombre completo, edad, estado civil, teléfono, preferencias de viaje, disponibilidad horaria y, en su caso, datos de salud o alimentación.</p>
+            <p>Nombre completo, edad, estado civil, correo electrónico, teléfono, preferencias de viaje, disponibilidad horaria y, en su caso, datos de salud o alimentación.</p>
 
             <h3>III. Finalidades primarias</h3>
             <ul>
@@ -1794,16 +1809,16 @@
             </ul>
 
             <h3>IV. Datos sensibles</h3>
-            <p>Cuando usted proporcione datos de salud o alimentación, estos serán tratados con consentimiento expreso y por escrito, únicamente para gestionar la atención especial solicitada.</p>
+            <p>Cuando usted proporcione datos de salud o alimentación, estos serán tratados con consentimiento expreso y por escrito, únicamente para gestionar la atención especial solicitada. El consentimiento se recaba mediante casilla electrónica y se confirma mediante un enlace enviado a su correo electrónico (mecanismo de autenticación), conforme al artículo 8 de la LFPDPPP.</p>
 
             <h3>V. Finalidades secundarias</h3>
             <p>Promociones, encuestas y recomendaciones personalizadas. Puede negarse marcando la casilla "No deseo recibir promociones..." en nuestros formularios.</p>
 
             <h3>VI. Transferencias</h3>
-            <p>Sus datos no serán transferidos a terceros sin su consentimiento, salvo las excepciones previstas en el art. 37 de la LFPDPPP.</p>
+            <p>Con su autorización expresa, compartiremos sus datos de identificación y contacto con socios comerciales para ofrecerle promociones y beneficios conjuntos. Puede negarse marcando la casilla correspondiente. Fuera de ese supuesto, sus datos no serán transferidos a terceros sin su consentimiento, salvo las excepciones previstas en el art. 37 de la LFPDPPP.</p>
 
             <h3>VII. Derechos ARCO</h3>
-            <p>Puede ejercer sus derechos de Acceso, Rectificación, Cancelación y Oposición enviando solicitud a [info@destivatravel.com].</p>
+            <p>Puede ejercer sus derechos de Acceso, Rectificación, Cancelación y Oposición enviando solicitud a arco@destivatravel.com.mx.</p>
 
             <h3>VIII. Revocación del consentimiento</h3>
             <p>Puede revocar su consentimiento en cualquier momento mediante el mismo canal.</p>
@@ -1815,10 +1830,20 @@
             <p>Conservamos cada versión publicada con su fecha. La versión vigente es la publicada en este sitio.</p>
 
             <h3>XI. Contacto</h3>
-            <p>Para dudas sobre privacidad: [info@destivatravel.com]</p>
+            <p>Para dudas sobre privacidad: arco@destivatravel.com.mx</p>
         </div>
     </div>
 </div>
+
+
+<!-- BOTÓN ARRIBA -->
+<button class="floating-top" id="floatingTop" aria-label="Volver arriba">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
 
 
 <!-- BOTÓN ARRIBA -->
